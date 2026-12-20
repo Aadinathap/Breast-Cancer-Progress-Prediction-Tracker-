@@ -1,0 +1,366 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated medical staff profile with role-based access control permissions.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified staff email address.",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Staff full name or clinical display name.",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "oncologist", "nurse", "analyst", "viewer"],
+          "description": "Assigned RBAC clinical role."
+        },
+        "department": {
+          "type": "string",
+          "description": "Clinical department or unit.",
+          "maxLength": 100
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this staff account is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "department", "active", "createdAt", "updatedAt"]
+    },
+    "PatientRecord": {
+      "title": "Patient Record (De-Identified)",
+      "description": "De-identified clinical patient summary separated from identifiable PHI.",
+      "type": "object",
+      "properties": {
+        "mrn": {
+          "type": "string",
+          "description": "Medical record or case identifier.",
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "aliasLabel": {
+          "type": "string",
+          "description": "De-identified display alias (e.g., Patient A.M.).",
+          "maxLength": 80
+        },
+        "birthYear": {
+          "type": "integer",
+          "description": "Year of birth for age-contextual lab interpretation."
+        },
+        "sex": {
+          "type": "string",
+          "enum": ["Female", "Male", "Intersex", "Unspecified"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "monitoring", "archived"]
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "latestRiskPercent": {
+          "type": "number"
+        },
+        "latestRiskTier": {
+          "type": "string",
+          "enum": ["Low", "Moderate", "Elevated", "High", "Unassessed"]
+        },
+        "latestBaselinePercent": {
+          "type": "number"
+        },
+        "latestSubtype": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "latestStageEstimate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "assessmentCount": {
+          "type": "integer"
+        },
+        "hasUrgentSymptoms": {
+          "type": "boolean"
+        },
+        "isSample": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "mrn",
+        "aliasLabel",
+        "birthYear",
+        "sex",
+        "status",
+        "department",
+        "ownerUid",
+        "latestRiskPercent",
+        "latestRiskTier",
+        "latestBaselinePercent",
+        "latestSubtype",
+        "latestStageEstimate",
+        "assessmentCount",
+        "hasUrgentSymptoms",
+        "isSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PatientPhi": {
+      "title": "Patient Protected Health Information",
+      "description": "Strictly isolated PII/PHI accessible only to admin, oncologist, and nurse roles.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "contactNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "emergencyContact": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["fullName", "dateOfBirth", "contactNote", "emergencyContact", "updatedByUid", "updatedAt"]
+    },
+    "ProgressionAssessment": {
+      "title": "Progression Assessment",
+      "description": "65-factor breast cancer progression and baseline risk evaluation snapshot.",
+      "type": "object",
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assessedDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "finalized"]
+        },
+        "assessorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assessorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "assessorRole": {
+          "type": "string",
+          "enum": ["admin", "oncologist", "nurse", "analyst", "viewer"]
+        },
+        "progressionRiskPercent": {
+          "type": "number"
+        },
+        "riskTier": {
+          "type": "string",
+          "enum": ["Low", "Moderate", "Elevated", "High"]
+        },
+        "baselineRiskPercent": {
+          "type": "number"
+        },
+        "completenessPercent": {
+          "type": "number"
+        },
+        "molecularSubtype": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "stageEstimate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "flaggedCount": {
+          "type": "integer"
+        },
+        "urgentSymptomCount": {
+          "type": "integer"
+        },
+        "domainScores": {
+          "type": "object",
+          "description": "Numeric domain scores (tumour, metabolic, markers, baseline, priority)."
+        },
+        "factorValues": {
+          "type": "object",
+          "description": "Native key-value map for factors f1 through f65."
+        },
+        "urgentSymptoms": {
+          "type": "array",
+          "description": "Selected urgent red-flag symptoms (max 10)."
+        },
+        "clinicalNotes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "treatmentResponse": {
+          "type": "string",
+          "enum": ["not_applicable", "complete_response", "partial_response", "stable_disease", "progressive_disease"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "patientId",
+        "assessedDate",
+        "status",
+        "assessorUid",
+        "assessorName",
+        "assessorRole",
+        "progressionRiskPercent",
+        "riskTier",
+        "baselineRiskPercent",
+        "completenessPercent",
+        "molecularSubtype",
+        "stageEstimate",
+        "flaggedCount",
+        "urgentSymptomCount",
+        "domainScores",
+        "factorValues",
+        "urgentSymptoms",
+        "clinicalNotes",
+        "treatmentResponse",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLogEntry": {
+      "title": "Audit Log Entry",
+      "description": "Append-only HIPAA audit log event recording access and modifications.",
+      "type": "object",
+      "properties": {
+        "actorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorEmail": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "actorRole": {
+          "type": "string",
+          "enum": ["admin", "oncologist", "nurse", "analyst", "viewer"]
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "VIEW_PHI",
+            "CREATE_PATIENT",
+            "UPDATE_PATIENT",
+            "ARCHIVE_PATIENT",
+            "CREATE_ASSESSMENT",
+            "UPDATE_ASSESSMENT",
+            "FINALIZE_ASSESSMENT",
+            "EXPORT_PDF",
+            "UPDATE_ROLE",
+            "DEACTIVATE_USER",
+            "SEED_SAMPLE"
+          ]
+        },
+        "resourceType": {
+          "type": "string",
+          "enum": ["patient", "phi", "assessment", "user", "report", "system"]
+        },
+        "resourceId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "action", "resourceType", "resourceId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Medical staff profiles and RBAC role assignments."
+    },
+    "/patients/{patientId}": {
+      "schema": { "$ref": "PatientRecord" },
+      "description": "De-identified clinical patient summaries."
+    },
+    "/patients/{patientId}/phi/demographics": {
+      "schema": { "$ref": "PatientPhi" },
+      "description": "Isolated identifiable PHI restricted to admin, oncologist, and nurse roles."
+    },
+    "/patients/{patientId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "ProgressionAssessment" },
+      "description": "Longitudinal 65-factor breast cancer progression assessments."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "AuditLogEntry" },
+      "description": "Immutable append-only HIPAA audit log events."
+    }
+  }
+}

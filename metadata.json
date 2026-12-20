@@ -1,0 +1,6 @@
+{
+  "name": "OncoTrack 65",
+  "description": "Breast cancer progression risk assessment platform evaluating 65 clinical, pathology, laboratory, metabolic, and baseline risk factors with longitudinal tracking, interactive charts, PDF reporting, role-based access control, and HIPAA-aligned privacy safeguards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
